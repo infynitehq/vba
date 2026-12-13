@@ -15,8 +15,8 @@ There are two independent signing systems:
   `TAURI_SIGNING_PRIVATE_KEY`. The matching public key is compiled into the app.
   HTTPS alone and an OS signature do not replace this verification.
 
-PR/main builds and manual builds with `updater=false` have no injected updater
-config, no updater signing key, and no update feed or release. Native updater commands must remain unavailable
+GitHub Actions builds desktop installers only when a new version tag is pushed.
+Native updater commands must remain unavailable
 when the compiled updater config is absent or the binary is a debug build.
 
 ### Free distribution (the default)
@@ -34,7 +34,7 @@ globally. Test real downloaded installers, including quarantine behavior, before
 publishing, and clearly disclose warnings in release notes.
 
 OS signing remains opt-in: set repository variable `DESKTOP_PLATFORM_SIGNING=true`
-for tag releases, or select `sign=true` in manual dispatch. Missing required
+for tag releases. Missing required
 certificates still fail an explicitly OS-signed build; there is no silent fallback.
 
 Generate the free updater key once, outside the repository:
@@ -138,11 +138,6 @@ Do not reuse legacy signatures lacking a signed version for a new release.
 - Reviewed `v*` tag pushes start draft-release builds; only valid SemVer-like
   `vMAJOR.MINOR.PATCH[-prerelease]` tags proceed. Updater signing is always enabled;
   paid OS signing defaults to off unless `DESKTOP_PLATFORM_SIGNING=true`.
-- Manual dispatch remains available. Select the existing tag's commit and enter
-  the exact tag. `updater=true` (default) stages an updater-signed draft;
-  `updater=false` produces CI artifacts only, without an update feed or draft.
-  `sign` independently controls optional paid OS signing and defaults to false.
-  Both signing paths require approval before accessing their secrets.
 - `pnpm release:version --check --tag "$RELEASE_TAG"` must pass before building.
   All versioned manifests must match the exact release version; a tag pointing to
   another workflow commit is rejected.

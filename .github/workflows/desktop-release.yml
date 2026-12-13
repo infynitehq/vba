@@ -3,20 +3,6 @@ name: Desktop draft release
 on:
   push:
     tags: ['v*']
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Existing version tag at this workflow commit (v0.2.0 or v0.2.0-beta.1)
-        required: true
-        type: string
-      sign:
-        description: Optional paid OS signing (macOS Developer ID/notarization and Windows Authenticode)
-        default: false
-        type: boolean
-      updater:
-        description: Sign updates with the free updater key and stage a draft release
-        default: true
-        type: boolean
 
 permissions:
   contents: read
@@ -27,6 +13,7 @@ concurrency:
 
 jobs:
   validate:
+    if: github.event.created && !github.event.deleted
     runs-on: ubuntu-22.04
     outputs:
       tag: ${{ steps.release.outputs.tag }}
@@ -45,10 +32,8 @@ jobs:
       - name: Validate existing release tag and independent signing options
         id: release
         env:
-          RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+          RELEASE_TAG: ${{ github.ref_name }}
           RELEASE_EVENT: ${{ github.event_name }}
-          PLATFORM_SIGN_REQUESTED: ${{ inputs.sign }}
-          UPDATER_REQUESTED: ${{ inputs.updater }}
           DESKTOP_PLATFORM_SIGNING: ${{ vars.DESKTOP_PLATFORM_SIGNING }}
         run: |
           set -euo pipefail
