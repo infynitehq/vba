@@ -19,6 +19,15 @@ const DesktopUpdates =
     ? lazy(() => import('./updates/DesktopUpdates'))
     : null;
 
+const WebAnalytics =
+  import.meta.env.MODE !== 'desktop'
+    ? lazy(() =>
+        import('@vercel/analytics/react').then(({ Analytics }) => ({
+          default: Analytics,
+        })),
+      )
+    : null;
+
 function DesktopLifecycle() {
   const toast = useToast();
   useEffect(() => installDesktopLifecycle(toast), [toast]);
@@ -58,6 +67,11 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
               </Suspense>
             ) : null}
             <RouterProvider router={router} />
+            {WebAnalytics ? (
+              <Suspense fallback={null}>
+                <WebAnalytics />
+              </Suspense>
+            ) : null}
           </ToastProvider>
         </InstallProvider>
       </QueryClientProvider>

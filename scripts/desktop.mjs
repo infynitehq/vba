@@ -13,7 +13,7 @@ if (!['dev', 'build'].includes(command)) {
 const cli = fileURLToPath(
   new URL('../node_modules/@tauri-apps/cli/tauri.js', import.meta.url),
 );
-await generateIcons({ desktop: true });
+if (command === 'build') await generateIcons({ desktop: true });
 const child = spawn(
   process.execPath,
   [cli, command, ...process.argv.slice(3)],
