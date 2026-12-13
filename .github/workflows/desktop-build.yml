@@ -45,7 +45,7 @@ jobs:
     # Set required reviewers on release. Approval occurs BEFORE any
     # secrets are read, certificate imported, or signing command executed.
     environment:
-      name: ${{ (inputs.sign || inputs.updater) && 'release' || '' }}
+      name: ${{ (inputs.sign || inputs.updater) && 'Desktop' || '' }}
       deployment: false
     env:
       RELEASE_TAG: ${{ inputs.release_tag }}

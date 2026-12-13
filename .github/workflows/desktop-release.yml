@@ -65,7 +65,7 @@ jobs:
     needs: [validate, build]
     runs-on: ubuntu-22.04
     environment:
-      name: release
+      name: Desktop
       deployment: false
     permissions:
       contents: write

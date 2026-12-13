@@ -51,8 +51,8 @@ certificate and does not build or publish the app.
 
 ## Activation prerequisites (repository Settings)
 
-1. Protect the `release` environment with required reviewers, prevent
-   self-approval, and restrict deployment refs to reviewed release tags. The four
+1. Protect the `Desktop` environment with required reviewers, configure
+   self-approval for your release process, and restrict deployment refs to reviewed release tags. The four
    signing jobs use this environment **before** accessing signing keys or importing
    certificates. A later draft job uses it too; draft approval is not the only gate.
    Restrict tag creation with repository rulesets as well.
@@ -88,7 +88,7 @@ certificate and does not build or publish the app.
 6. For same-repository releases, the scoped job `GITHUB_TOKEN` supplies release-write
    permission. For another public distribution repo, put a narrowly scoped
    fine-grained token with Contents write on that repo in `DESKTOP_RELEASE_TOKEN`
-   (in the protected release environment). Never embed this token in the feed or app.
+    (in the protected `Desktop` environment). Never embed this token in the feed or app.
    The public-repository preflight uses read-only public API access; publication does
    not require exposing this protected token to unapproved jobs.
 7. Independently confirm the endpoint and release-asset URLs work without
