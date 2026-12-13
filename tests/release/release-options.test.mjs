@@ -98,7 +98,7 @@ test('workflow wiring gates draft publication on updater signing, not paid certi
     workflow,
     /draft:\r?\n\s+if: needs\.validate\.outputs\.updater == 'true'/,
   );
-  assert.match(workflow, /^\s+environment: release$/m);
+  assert.match(workflow, /^    environment:\n      name: Desktop\n      deployment: false$/m);
   assert.match(
     workflow,
     /PLATFORM_SIGNED: \$\{\{ needs\.validate\.outputs\.sign \}\}/,
@@ -114,7 +114,7 @@ test('workflow wiring gates draft publication on updater signing, not paid certi
   assert.doesNotMatch(build, /Updater builds require platform signing/);
   assert.match(
     build,
-    /environment: \$\{\{ \(inputs\.sign \|\| inputs\.updater\) && 'release' \|\| '' \}\}/,
+    /^    environment:\n      name: \$\{\{ \(inputs\.sign \|\| inputs\.updater\) && 'Desktop' \|\| '' \}\}\n      deployment: false$/m,
   );
   assert.match(
     build,
