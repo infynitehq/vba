@@ -44,7 +44,9 @@ jobs:
     name: ${{ matrix.name }}
     # Set required reviewers on release. Approval occurs BEFORE any
     # secrets are read, certificate imported, or signing command executed.
-    environment: ${{ (inputs.sign || inputs.updater) && 'release' || '' }}
+    environment:
+      name: ${{ (inputs.sign || inputs.updater) && 'release' || '' }}
+      deployment: false
     env:
       RELEASE_TAG: ${{ inputs.release_tag }}
       DESKTOP_UPDATE_PUBLIC_KEY: ${{ vars.DESKTOP_UPDATE_PUBLIC_KEY }}
